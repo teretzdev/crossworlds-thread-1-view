@@ -10,10 +10,13 @@ This public repo carries the work of one Freebuff chat on Breachline (`teretzdev
 ## Files
 
 - `docs/session-log-2026-12-23-thread-1-view-toggle.md` — full session log and integration notes.
-- Release `handoff-2026-12-23` assets:
-  - `crossworlds-thread-1-view-source.zip` — source, planning, raw maps and docs of this branch (no screenshots).
-  - `crossworlds-thread-1-view-slice1-shots.zip` — `docs/screenshots/slice1-*.png`.
-  - `playtest-wide-a.zip`, `playtest-wide-b.zip` — playtest screenshots (1600 x 900).
-  - `session-log-2026-12-23-thread-1-view-toggle.md`.
+- `docs/thread-1-view-toggle.patch` — the complete code change of this thread against slice 1 commit `77a2c62` of `teretzdev/crossworlds` (64 insertions, 3 deletions; `index.html`, `src/main.ts`, `src/scene/player.ts`).
 
-The source zip is an older base than `teretzdev/crossworlds` `main` (slice 1 only). Re-apply the view toggle to the newer `main`; do not overwrite newer files with the copies here.
+## Apply the patch
+
+On a checkout of `77a2c62`: `git apply docs/thread-1-view-toggle.patch`.
+On newer `main`: apply the same changes by hand (the newer `player.ts` has the Hinge Hall camera clamp; the first-person camera must respect it).
+
+## Not in this repo
+
+The playtest screenshots and the zip packages are binary and could not be written with the chat tools. They are LOCAL ONLY in the chat workspace `/workspace/chats/6ff59d5d8cdad457b370b4b7` (`playtest-*.png`, `docs/screenshots/`, `handoff/*.zip`).
